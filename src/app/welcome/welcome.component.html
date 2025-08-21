@@ -1,0 +1,33 @@
+<div class="container bg-light py-5" *ngIf="userRole === 'applicant'">
+    <h1 class="display-5 fw-bold">Welcome to Assessment System</h1>
+    <p class="col-md-8 fs-4">Hello <strong>{{ userName }}</strong>! This assessment contains 9 questions. Each question holds 10 points.</p>
+    
+    <h4>Assessment Rules:</h4>
+    <ol>
+        <li>Correct answer gives you 10 points</li>
+        <li>Incorrect answer gives you -10 points</li>
+        <li>You will have 60 seconds to answer each question</li>
+        <li>Refreshing the page will reset the assessment</li>
+        <li>Your submission will be reviewed by our team</li>
+    </ol>
+    
+    <h1 style="font-family: cursive;text-align:center">All the best!!</h1>
+    
+    <div class="name col-md-4 my-3">
+        <label for="">Enter your name:</label>
+        <input #name type="text" class="form-control" [value]="userName">
+    </div>
+    
+    <button class="btn btn-primary btn-lg" routerLink="/question" (click)="startQuiz()">
+        <i class="fas fa-play me-2"></i>
+        Start Assessment
+    </button>
+</div>
+
+<div class="container bg-light py-5 text-center" *ngIf="userRole === 'client'">
+    <h1 class="display-5 fw-bold">Welcome to Client Dashboard</h1>
+    <p class="col-md-8 fs-4 mx-auto">Hello <strong>{{ userName }}</strong>! You are being redirected to your dashboard.</p>
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+</div>

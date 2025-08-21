@@ -1,0 +1,89 @@
+<div class="login-container">
+  <h2>📝 Sign Up</h2>
+  <form (ngSubmit)="signup()" #signupForm="ngForm" novalidate>
+    <label for="name">Full Name</label>
+    <input
+      id="name"
+      type="text"
+      name="name"
+      [(ngModel)]="name"
+      required
+      placeholder="Enter your full name"
+      #nameInput="ngModel"
+      [class.invalid]="nameInput.invalid && nameInput.touched"
+    />
+    <div class="error" *ngIf="nameInput.invalid && nameInput.touched">
+      Please enter your name.
+    </div>
+
+    <label for="email">Email</label>
+    <input
+      id="email"
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      required
+      placeholder="Enter your email"
+      #emailInput="ngModel"
+      [class.invalid]="emailInput.invalid && emailInput.touched"
+    />
+    <div class="error" *ngIf="emailInput.invalid && emailInput.touched">
+      Please enter a valid email.
+    </div>
+
+    <label for="role">Role</label>
+    <select
+      id="role"
+      name="role"
+      [(ngModel)]="role"
+      required
+      class="form-select"
+      #roleInput="ngModel"
+      [class.invalid]="roleInput.invalid && roleInput.touched"
+    >
+      <option value="applicant">Applicant</option>
+      <option value="client">Client</option>
+    </select>
+    <div class="error" *ngIf="roleInput.invalid && roleInput.touched">
+      Please select a role.
+    </div>
+
+    <label for="password">Password</label>
+    <input
+      id="password"
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+      required
+      minlength="6"
+      placeholder="Enter your password"
+      #passwordInput="ngModel"
+      [class.invalid]="passwordInput.invalid && passwordInput.touched"
+    />
+    <div class="error" *ngIf="passwordInput.invalid && passwordInput.touched">
+      Password must be at least 6 characters.
+    </div>
+
+    <label for="confirmPassword">Confirm Password</label>
+    <input
+      id="confirmPassword"
+      type="password"
+      name="confirmPassword"
+      [(ngModel)]="confirmPassword"
+      required
+      placeholder="Confirm your password"
+      #confirmPasswordInput="ngModel"
+      [class.invalid]="confirmPasswordInput.invalid && confirmPasswordInput.touched"
+    />
+    <div class="error" *ngIf="confirmPasswordInput.invalid && confirmPasswordInput.touched">
+      Please confirm your password.
+    </div>
+
+    <button type="submit" [disabled]="signupForm.invalid">Sign Up</button>
+
+    <p class="signup-link">
+      Already have an account? <a routerLink="/login">Login</a>
+    </p>
+  </form>
+</div>
+

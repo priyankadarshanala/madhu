@@ -1,0 +1,21 @@
+<div class="container mt-5">
+  <h2 class="mb-3">📊 Quiz History</h2>
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Score</th>
+        <th>Date & Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let record of quizHistory; index as i">
+        <td>{{ i + 1 }}</td>
+        <td>{{ record.name }}</td>
+        <td>{{ record.score }}</td>
+        <td>{{ record.date }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

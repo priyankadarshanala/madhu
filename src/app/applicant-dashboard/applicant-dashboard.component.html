@@ -1,0 +1,70 @@
+git push -u origin main<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">
+            <i class="fas fa-user me-2"></i>
+            Applicant Dashboard
+          </h3>
+        </div>
+        <div class="card-body text-center">
+          <div class="welcome-section mb-4">
+            <h4>Welcome, {{ currentUser?.name || 'Applicant' }}!</h4>
+            <p class="text-muted">Manage your assessment status here.</p>
+          </div>
+
+          <!-- No Submission Yet -->
+          <div *ngIf="!hasSubmitted" class="no-submission">
+            <div class="mb-4">
+              <i class="fas fa-clipboard-list fa-3x text-primary mb-3"></i>
+              <h5>No Assessment Submitted</h5>
+              <p class="text-muted">You haven't taken the assessment yet.</p>
+            </div>
+            <button class="btn btn-primary btn-lg" (click)="startAssessment()">
+              <i class="fas fa-play me-2"></i>
+              Start Assessment
+            </button>
+          </div>
+
+          <!-- Submission Status -->
+          <div *ngIf="hasSubmitted && userSubmission" class="submission-status">
+            <div class="mb-4">
+              <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+              <h5>Assessment Submitted</h5>
+              <p class="text-muted">Your assessment has been submitted successfully.</p>
+            </div>
+            
+            <div class="status-card">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="info-item">
+                    <strong>Submission Date:</strong>
+                    <p>{{ userSubmission.date }}</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="info-item">
+                    <strong>Current Status:</strong>
+                    <div>
+                      <span class="badge" [ngClass]="getStatusClass(userSubmission.status)">
+                        {{ userSubmission.status }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="alert alert-info" role="alert">
+                <i class="fas fa-info-circle me-2"></i>
+                You will be notified when your status changes.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 
